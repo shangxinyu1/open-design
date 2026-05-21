@@ -1,0 +1,143 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "personal-web-ai-test-builder",
+  "title": "Personal Web + AI Test Builder",
+  "version": "0.1.0",
+  "description": "Reusable personal workflow for generating desktop-web and tablet-ready HTML artifacts together with an AI testing checklist. Designed for single-shot generation of realistic product UI with built-in interaction states and QA coverage.",
+  "author": {
+    "name": "shangxinyu1",
+    "url": "https://github.com/shangxinyu1"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/shangxinyu1/personal-web-ai-test-builder",
+  "plugin": {
+    "repo": "https://github.com/shangxinyu1/personal-web-ai-test-builder"
+  },
+  "tags": [
+    "personal",
+    "prototype",
+    "web",
+    "tablet",
+    "qa",
+    "testing",
+    "ai-testing",
+    "html"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "platform": "desktop-and-tablet",
+    "scenario": "qa-prototype",
+    "surface": "web",
+    "useCase": {
+      "query": {
+        "en": "Build a {{artifactKind}} for {{productGoal}} targeting {{platformTargets}}. Generate implementation-ready HTML plus an AI testing checklist focused on {{testingFocus}}.",
+        "zh-CN": "为 {{productGoal}} 构建一个面向 {{platformTargets}} 的 {{artifactKind}}。输出可实现的 HTML，并附带聚焦 {{testingFocus}} 的 AI 测试清单。"
+      }
+    },
+    "inputs": [
+      {
+        "name": "productGoal",
+        "label": "Product goal",
+        "type": "string",
+        "required": true,
+        "placeholder": "an internal AI testing workflow",
+        "default": "an internal AI testing workflow"
+      },
+      {
+        "name": "artifactKind",
+        "label": "Artifact kind",
+        "type": "select",
+        "required": true,
+        "options": [
+          "web prototype",
+          "dashboard",
+          "landing page",
+          "multi-screen app prototype"
+        ],
+        "default": "web prototype"
+      },
+      {
+        "name": "platformTargets",
+        "label": "Platform targets",
+        "type": "string",
+        "required": true,
+        "placeholder": "Desktop web, Tablet app",
+        "default": "Desktop web, Tablet app"
+      },
+      {
+        "name": "testingFocus",
+        "label": "Testing focus",
+        "type": "text",
+        "required": true,
+        "placeholder": "happy path, failures, output quality, responsive states",
+        "default": "happy path, failures, output quality, responsive states"
+      },
+      {
+        "name": "deliverablePack",
+        "label": "Deliverable pack",
+        "type": "select",
+        "options": [
+          "HTML only",
+          "HTML + AI test checklist",
+          "HTML + AI test checklist + notes"
+        ],
+        "default": "HTML + AI test checklist"
+      }
+    ],
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      },
+      "assets": [
+        "./examples/example-brief.md"
+      ],
+      "atoms": [
+        "todo-write",
+        "live-artifact",
+        "critique-theater"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "plan",
+          "atoms": [
+            "todo-write"
+          ]
+        },
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        },
+        {
+          "id": "critique",
+          "atoms": [
+            "critique-theater"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}
