@@ -1,0 +1,211 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "nuomi",
+  "title": "Nuomi AI Testing Role Content",
+  "version": "0.1.0",
+  "description": "A personal plugin that generates AI testing role content quickly and adapts drafts against supplied references such as JDs, resumes, and hiring notes.",
+  "author": {
+    "name": "Personal",
+    "url": "https://github.com/shangxinyu1"
+  },
+  "license": "MIT",
+  "tags": [
+    "ai",
+    "testing",
+    "hiring",
+    "interview",
+    "job-description",
+    "personal"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "content",
+    "platform": "desktop",
+    "scenario": "ai-testing-role-content",
+    "engineRequirements": {
+      "od": ">=0.4.0"
+    },
+    "useCase": {
+      "query": {
+        "en": "Generate {{contentType}} content for an AI testing role. Target {{seniority}} level, adapt to {{companyContext}}, write in {{language}}, and follow these constraints: {{constraints}}.",
+        "zh-CN": "生成一份面向 AI 测试岗位的 {{contentType}} 内容，级别为 {{seniority}}，结合 {{companyContext}}，输出语言为 {{language}}，并遵守这些限制：{{constraints}}。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./examples/ai-testing-role-brief.md",
+          "title": "Example AI testing role brief"
+        }
+      ]
+    },
+    "context": {
+      "assets": [
+        "./examples/ai-testing-role-brief.md"
+      ],
+      "atoms": [
+        "discovery-question-form",
+        "todo-write",
+        "file-read",
+        "research-search",
+        "file-write",
+        "critique-theater"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "discovery",
+          "atoms": [
+            "discovery-question-form"
+          ]
+        },
+        {
+          "id": "plan",
+          "atoms": [
+            "todo-write"
+          ]
+        },
+        {
+          "id": "reference-review",
+          "atoms": [
+            "file-read",
+            "research-search"
+          ]
+        },
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write"
+          ]
+        },
+        {
+          "id": "critique",
+          "atoms": [
+            "critique-theater"
+          ],
+          "repeat": true,
+          "until": "critique.score >= 4 || iterations >= 3"
+        }
+      ]
+    },
+    "genui": {
+      "surfaces": [
+        {
+          "id": "ai-testing-role-brief",
+          "kind": "form",
+          "persist": "conversation",
+          "trigger": {
+            "stageId": "discovery",
+            "atom": "discovery-question-form"
+          },
+          "prompt": "Clarify the content request only when the user prompt is too broad to generate useful AI testing role content.",
+          "schema": {
+            "type": "object",
+            "required": [
+              "contentType"
+            ],
+            "properties": {
+              "contentType": {
+                "type": "string",
+                "enum": [
+                  "job_description",
+                  "interview_pack",
+                  "assignment_and_rubric",
+                  "candidate_prep",
+                  "full_hiring_packet"
+                ],
+                "default": "job_description"
+              },
+              "seniority": {
+                "type": "string",
+                "default": "mid"
+              },
+              "companyContext": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string",
+                "default": "zh-CN"
+              },
+              "constraints": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "name": "contentType",
+        "label": "Content type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "job_description",
+          "interview_pack",
+          "assignment_and_rubric",
+          "candidate_prep",
+          "full_hiring_packet"
+        ],
+        "default": "job_description"
+      },
+      {
+        "name": "seniority",
+        "label": "Target seniority",
+        "type": "string",
+        "required": false,
+        "default": "mid",
+        "placeholder": "e.g. junior, mid, senior, lead"
+      },
+      {
+        "name": "companyContext",
+        "label": "Company or team context",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g. AI search startup, model safety team, multimodal consumer app"
+      },
+      {
+        "name": "language",
+        "label": "Output language",
+        "type": "select",
+        "required": false,
+        "options": [
+          "zh-CN",
+          "en"
+        ],
+        "default": "zh-CN"
+      },
+      {
+        "name": "referenceMaterial",
+        "label": "Reference material",
+        "type": "file",
+        "required": false
+      },
+      {
+        "name": "constraints",
+        "label": "Constraints",
+        "type": "text",
+        "required": false,
+        "placeholder": "Must-have skills, output length, tone, interview loop shape, rubric rules"
+      }
+    ],
+    "capabilities": [
+      "prompt:inject",
+      "fs:read",
+      "network"
+    ]
+  },
+  "plugin": {
+    "repo": "https://github.com/shangxinyu1/nuomi"
+  },
+  "homepage": "https://github.com/shangxinyu1/nuomi"
+}
