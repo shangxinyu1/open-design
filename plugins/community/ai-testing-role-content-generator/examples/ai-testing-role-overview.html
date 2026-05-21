@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 测试岗位内容生成器示例</title>
+  <style>
+    :root {
+      --bg: oklch(98% 0.004 240);
+      --surface: oklch(100% 0 0);
+      --fg: oklch(20% 0.02 240);
+      --muted: oklch(52% 0.012 240);
+      --border: oklch(90% 0.006 240);
+      --accent: oklch(58% 0.16 230);
+      --accent-soft: oklch(95% 0.03 230);
+      --success: oklch(70% 0.14 155);
+      --font-display: "Iowan Old Style", "Charter", Georgia, serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, color-mix(in oklch, var(--accent) 8%, white), var(--bg) 14%);
+      color: var(--fg);
+      font-family: var(--font-body);
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 28px 72px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(23, 31, 56, 0.08);
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 0.95;
+      margin: 0 0 16px;
+      max-width: 10ch;
+    }
+    .lead {
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .stat-grid,
+    .card-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      background: var(--surface);
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 12px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+    .card p,
+    li {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .step {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .step span {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      background: color-mix(in oklch, var(--accent) 18%, white);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    @media (max-width: 960px) {
+      .hero,
+      .card-grid,
+      .timeline,
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+      .shell { padding: 24px 16px 40px; }
+      .panel { padding: 22px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="panel">
+        <div class="eyebrow">AI Testing Role Generator</div>
+        <h1>把 AI 测试岗位讲清楚，也讲得可执行</h1>
+        <p class="lead">
+          这个插件面向个人用户，先确认你是否了解 AI 测试岗位，再生成结构化 Markdown 指南和一个可继续编辑的桌面网页。
+          它适合岗位认知、学习路线、面试准备和个人展示四类场景。
+        </p>
+        <div class="stat-grid">
+          <div class="stat">
+            <strong>Markdown</strong>
+            <div>适合整理认知、面试题、学习路线和简历素材。</div>
+          </div>
+          <div class="stat">
+            <strong>HTML</strong>
+            <div>适合做个人展示页、岗位介绍页或继续扩展成作品页。</div>
+          </div>
+        </div>
+      </article>
+      <aside class="panel">
+        <p class="section-title">默认检查点</p>
+        <ul>
+          <li>你是否已经了解 AI 测试岗位</li>
+          <li>你要把内容用于学习、求职还是展示</li>
+          <li>你要网站、Markdown，还是两者都要</li>
+        </ul>
+        <p class="badge">已避免虚构经历、假数据和泛泛岗位套话</p>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <p class="section-title">内容模块</p>
+      <div class="card-grid">
+        <article class="card">
+          <h2>岗位认知</h2>
+          <p>解释 AI 测试和传统测试的区别，梳理职责边界、协作对象和典型工作流。</p>
+        </article>
+        <article class="card">
+          <h2>能力地图</h2>
+          <p>拆分测试基础、模型评测、提示词验证、数据与脚本能力，形成可补齐的技能结构。</p>
+        </article>
+        <article class="card">
+          <h2>求职落地</h2>
+          <p>把内容转成面试提纲、简历素材、作品页文案或个人学习计划，而不是停留在概念解释。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="section-title">推荐使用顺序</p>
+      <div class="timeline">
+        <article class="step">
+          <span>1</span>
+          <h2>确认起点</h2>
+          <p>先判断用户对 AI 测试岗位是完全陌生、略有了解，还是已经在做相关工作。</p>
+        </article>
+        <article class="step">
+          <span>2</span>
+          <h2>锁定目标</h2>
+          <p>区分岗位认知、学习路线、面试准备、简历与作品集四种主要目标。</p>
+        </article>
+        <article class="step">
+          <span>3</span>
+          <h2>输出内容</h2>
+          <p>优先生成一份结构化 Markdown，再按需要补一个可视化 HTML 页面。</p>
+        </article>
+        <article class="step">
+          <span>4</span>
+          <h2>继续细化</h2>
+          <p>把通用指南继续改成个人版本，例如你的背景、项目案例、目标岗位和面试公司。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

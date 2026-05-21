@@ -1,0 +1,214 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "ai-testing-role-content-generator",
+  "title": "AI Testing Role Content Generator",
+  "version": "0.1.0",
+  "description": "Generate AI testing role explainers, study plans, interview prep content, and a simple desktop-web page plus Markdown guide for personal career use.",
+  "author": {
+    "name": "shangxinyu1",
+    "url": "https://github.com/shangxinyu1"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/shangxinyu1/ai-testing-role-content-generator",
+  "tags": [
+    "ai-testing",
+    "career",
+    "job-content",
+    "html",
+    "markdown"
+  ],
+  "plugin": {
+    "repo": "https://github.com/shangxinyu1/ai-testing-role-content-generator"
+  },
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "desktop-web",
+    "platform": "desktop-web",
+    "scenario": "personal-career-content",
+    "preview": {
+      "type": "html",
+      "entry": "./examples/ai-testing-role-overview.html"
+    },
+    "useCase": {
+      "query": {
+        "en": "Create AI testing role content for {{goal}}. First confirm whether the user already understands the role, then produce {{deliverables}} focused on {{focus}}.",
+        "zh-CN": "围绕“{{goal}}”生成 AI 测试岗位相关内容。先确认用户是否了解这个岗位，再产出聚焦“{{focus}}”的 {{deliverables}}。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./examples/ai-testing-role-guide.md",
+          "title": "AI testing role guide"
+        },
+        {
+          "path": "./examples/ai-testing-role-overview.html",
+          "title": "AI testing role overview page"
+        }
+      ]
+    },
+    "context": {
+      "atoms": [
+        "discovery-question-form",
+        "todo-write",
+        "file-write",
+        "live-artifact",
+        "critique-theater"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "discovery",
+          "atoms": [
+            "discovery-question-form"
+          ]
+        },
+        {
+          "id": "plan",
+          "atoms": [
+            "todo-write"
+          ]
+        },
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        },
+        {
+          "id": "critique",
+          "atoms": [
+            "critique-theater"
+          ],
+          "repeat": true,
+          "until": "critique.score>=4 || iterations>=3"
+        }
+      ]
+    },
+    "genui": {
+      "surfaces": [
+        {
+          "id": "career-brief",
+          "kind": "form",
+          "persist": "conversation",
+          "trigger": {
+            "stageId": "discovery",
+            "atom": "discovery-question-form"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "goal",
+              "familiarity",
+              "deliverables"
+            ],
+            "properties": {
+              "goal": {
+                "type": "string",
+                "title": "目标"
+              },
+              "familiarity": {
+                "type": "string",
+                "enum": [
+                  "完全不了解",
+                  "知道一点",
+                  "已经在做相关工作"
+                ],
+                "title": "你知道 AI 测试这个岗位吗"
+              },
+              "focus": {
+                "type": "string",
+                "enum": [
+                  "岗位认知",
+                  "技能地图",
+                  "学习路线",
+                  "面试准备",
+                  "简历与作品集"
+                ],
+                "title": "内容重点"
+              },
+              "deliverables": {
+                "type": "string",
+                "enum": [
+                  "网站 + Markdown",
+                  "仅网站",
+                  "仅 Markdown"
+                ],
+                "title": "输出形式"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "name": "goal",
+        "label": "这次最想解决什么问题",
+        "type": "text",
+        "required": true,
+        "placeholder": "例如：转岗前了解 AI 测试岗位、准备面试、整理个人作品页"
+      },
+      {
+        "name": "familiarity",
+        "label": "你知道 AI 测试这个岗位吗",
+        "type": "select",
+        "required": true,
+        "options": [
+          "完全不了解",
+          "知道一点",
+          "已经在做相关工作"
+        ],
+        "default": "知道一点"
+      },
+      {
+        "name": "focus",
+        "label": "内容重点",
+        "type": "select",
+        "options": [
+          "岗位认知",
+          "技能地图",
+          "学习路线",
+          "面试准备",
+          "简历与作品集"
+        ],
+        "default": "岗位认知"
+      },
+      {
+        "name": "deliverables",
+        "label": "输出形式",
+        "type": "select",
+        "required": true,
+        "options": [
+          "网站 + Markdown",
+          "仅网站",
+          "仅 Markdown"
+        ],
+        "default": "网站 + Markdown"
+      },
+      {
+        "name": "tone",
+        "label": "表达风格",
+        "type": "select",
+        "options": [
+          "专业求职",
+          "教学解释",
+          "个人品牌"
+        ],
+        "default": "专业求职"
+      }
+    ],
+    "capabilities": [
+      "prompt:inject"
+    ]
+  }
+}
