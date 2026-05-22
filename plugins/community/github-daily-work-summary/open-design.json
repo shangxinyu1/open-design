@@ -1,0 +1,92 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "github-daily-work-summary",
+  "title": "GitHub Daily Work Summary",
+  "version": "0.1.0",
+  "description": "Turn one day of GitHub activity into a tester-friendly HTML work summary with highlights, blockers, and next steps.",
+  "license": "MIT",
+  "homepage": "https://github.com/shangxinyu1/github-daily-work-summary",
+  "plugin": {
+    "repo": "https://github.com/shangxinyu1/github-daily-work-summary"
+  },
+  "tags": [
+    "github",
+    "workflow",
+    "summary",
+    "qa",
+    "testing",
+    "html-report"
+  ],
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "generate",
+    "scenario": "general",
+    "surface": "web",
+    "useCase": {
+      "query": {
+        "en": "Summarize one day of GitHub work for a test engineer. Read the real GitHub activity, extract completed outcomes, reviews, verified bugs, blockers, and next steps, then generate a clean HTML daily report.",
+        "zh-CN": "把测试工程师某一天在 GitHub 上的真实工作活动整理成日报。读取实际的 GitHub 活动，提炼完成事项、评审、验证过的缺陷、阻塞项和下一步，并生成清晰的 HTML 日报。"
+      }
+    },
+    "inputs": [
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "text",
+        "placeholder": "e.g. 2026-05-22 or 2026-05-22 to 2026-05-23"
+      },
+      {
+        "name": "engineerName",
+        "label": "Engineer name",
+        "type": "text",
+        "placeholder": "Who is this summary for?"
+      },
+      {
+        "name": "repoScope",
+        "label": "Repository scope",
+        "type": "text",
+        "placeholder": "e.g. org/repo-a, org/repo-b, or all visible repos"
+      },
+      {
+        "name": "audience",
+        "label": "Audience",
+        "type": "select",
+        "options": [
+          "manager",
+          "team-standup",
+          "self-archive"
+        ],
+        "default": "manager"
+      },
+      {
+        "name": "outputFilename",
+        "label": "Output filename",
+        "type": "text",
+        "placeholder": "Defaults to daily-summary.html"
+      }
+    ],
+    "context": {
+      "assets": [
+        "./SKILL.md",
+        "./examples/example-brief.md"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}
